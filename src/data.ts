@@ -3,6 +3,7 @@ export const personalData = {
   title: "Aspiring Software Developer",
   description: "Crafting exceptional digital experiences with modern web technologies. Specialized in React, Node.js, Next.js, TypeScript,PostgreSQL, MERN stack and performance optimization.",
   email: "yapalvin90@gmail.com",
+  resumeUrl: "/Alvin_Beldad_Resume.pdf",
   github: "https://github.com/kaelfxxxc",
   linkedin: "https://www.linkedin.com/in/alvin-beldad-dev/",
   twitter: "https://twitter.com/alvinpogi",

@@ -1,38 +1,30 @@
-const VISITED_KEY = "portfolio_has_visited";
-
-let cachedCount: number | null = null;
-
-export async function getVisitorCount(): Promise<number> {
+export async function getVisitorCount(): Promise<number | null> {
   try {
-    const res = await fetch("/api/visitor");
+    const res = await fetch("/api/visitor", { cache: "no-store" });
+    if (!res.ok) return null;
+
     const data = await res.json();
-    cachedCount = data.count;
-    return data.count;
+    return typeof data.count === "number" ? data.count : null;
   } catch {
-    return cachedCount ?? 0;
+    return null;
   }
 }
 
-export async function incrementVisitorCount(): Promise<number> {
-  const hasVisited = localStorage.getItem(VISITED_KEY);
-
+export async function incrementVisitorCount(): Promise<number | null> {
   try {
     const res = await fetch("/api/visitor", {
-      method: hasVisited ? "GET" : "POST",
+      method: "POST",
+      cache: "no-store",
     });
+    if (!res.ok) return null;
+
     const data = await res.json();
-    cachedCount = data.count;
-
-    if (!hasVisited) {
-      localStorage.setItem(VISITED_KEY, "true");
-    }
-
-    return data.count;
+    return typeof data.count === "number" ? data.count : null;
   } catch {
-    return cachedCount ?? 0;
+    return null;
   }
 }
 
-export async function getUniqueVisitorCount(): Promise<number> {
+export async function getUniqueVisitorCount(): Promise<number | null> {
   return getVisitorCount();
 }

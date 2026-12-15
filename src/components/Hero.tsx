@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Download, Sparkles } from "lucide-react";
 import { personalData } from "../data";
 import { scrollToSection } from "../lib/scroll";
 import profileImg from "../assets/Gwapo.jpeg";
@@ -57,7 +57,7 @@ export default function Hero() {
             </FadeIn>
 
             <FadeIn delay={0.3}>
-              <div className="flex items-center justify-center md:justify-start gap-3">
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-3">
                 <motion.button
                   onClick={() => scrollToSection("#contact")}
                   className="group px-5 sm:px-6 py-2.5 bg-white text-black rounded-lg font-medium inline-flex items-center gap-1.5 hover:bg-zinc-200 transition-colors text-sm"
@@ -75,6 +75,17 @@ export default function Hero() {
                   whileTap={{ scale: 0.95 }}
                 >
                   View work
+                </motion.a>
+
+                <motion.a
+                  href={personalData.resumeUrl}
+                  download="Alvin_Beldad_Resume.pdf"
+                  className="px-5 sm:px-6 py-2.5 border border-violet-500/30 bg-violet-500/10 text-violet-200 rounded-lg font-medium inline-flex items-center gap-1.5 hover:bg-violet-500/20 transition-colors text-sm"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <Download size={15} />
+                  Download CV
                 </motion.a>
               </div>
             </FadeIn>

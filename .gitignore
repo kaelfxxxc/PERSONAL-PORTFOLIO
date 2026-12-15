@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Local env files (Upstash credentials)
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+
+# Vercel
+.vercel
