@@ -1,7 +1,8 @@
 import { motion, useInView } from "motion/react";
-import { useRef, useState } from "react";
-import { Send, Mail, MapPin, MessageSquare } from "lucide-react";
+import { useRef, useState, useEffect } from "react";
+import { Send, Mail, MapPin, MessageSquare, Eye } from "lucide-react";
 import { personalData } from "../data";
+import { getVisitorCount, incrementVisitorCount } from "../lib/visitor";
 import Section from "./Section";
 
 const contactInfo = [
@@ -15,6 +16,13 @@ export default function Contact() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
+  const [visitorCount, setVisitorCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    incrementVisitorCount().then(setVisitorCount);
+    const interval = setInterval(() => getVisitorCount().then(setVisitorCount), 30000);
+    return () => clearInterval(interval);
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -119,6 +127,14 @@ export default function Contact() {
         <p className="text-zinc-500 text-xs sm:text-sm px-2">
           &copy; {new Date().getFullYear()} {personalData.name}. Open for Remote &amp; Onsite job Opportunities.
         </p>
+        {visitorCount !== null && (
+          <p className="mt-2 text-zinc-600 text-xs flex items-center justify-center gap-1.5">
+            <Eye size={11} className="text-violet-500" />
+            <span>
+              <span className="text-zinc-400 font-medium tabular-nums">{visitorCount}</span> total site visitors
+            </span>
+          </p>
+        )}
       </motion.div>
     </Section>
   );

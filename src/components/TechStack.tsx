@@ -1,5 +1,5 @@
 import { motion, useInView } from "motion/react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Code2, FileCode, Zap, Palette, Sparkles, Server, Database, Package, Cloud, Network, TestTube, GitBranch } from "lucide-react";
 import { techStack } from "../data";
 import Section from "./Section";
@@ -9,6 +9,33 @@ const techIcons: Record<string, React.ComponentType<{ size?: number }>> = {
   Motion: Sparkles, "Node.js": Server, PostgreSQL: Database, Docker: Package,
   AWS: Cloud, GraphQL: Network, Jest: TestTube, Git: GitBranch,
 };
+
+const marqueeItems = ["TypeScript", "React", "Next.js", "Tailwind", "Node.js", "Python", "Docker", "PostgreSQL"];
+
+function MarqueeScroll() {
+  const [isPaused, setIsPaused] = useState(false);
+
+  return (
+    <div
+      className="relative overflow-hidden"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      <motion.div
+        className="flex gap-8 w-max"
+        animate={isPaused ? {} : { x: ["0%", "-50%"] }}
+        transition={{ duration: 30, ease: "linear", repeat: Infinity }}
+      >
+        {/* Render twice for seamless loop */}
+        {[marqueeItems, marqueeItems].flat().map((name, i) => (
+          <span key={`${name}-${i}`} className="text-zinc-500 text-sm whitespace-nowrap">
+            {name}
+          </span>
+        ))}
+      </motion.div>
+    </div>
+  );
+}
 
 export default function TechStack() {
   const ref = useRef(null);
@@ -46,19 +73,13 @@ export default function TechStack() {
         })}
       </div>
 
-      {/* Bottom marquee - hidden on tiny screens */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={isInView ? { opacity: 1 } : { opacity: 0 }}
         transition={{ duration: 0.6, delay: 0.4 }}
-        className="mt-12 sm:mt-16 flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-8 gap-y-2 text-zinc-600 text-xs sm:text-sm"
+        className="mt-12 sm:mt-16 overflow-hidden rounded-xl border border-white/5 bg-white/1 py-4"
       >
-        {["TypeScript", "React", "Next.js", "Tailwind", "Node.js"].map((name, i) => (
-          <span key={name} className="flex items-center gap-x-4 sm:gap-x-8">
-            {i > 0 && <span className="hidden xs:inline">•</span>}
-            {name}
-          </span>
-        ))}
+        <MarqueeScroll />
       </motion.div>
     </Section>
   );

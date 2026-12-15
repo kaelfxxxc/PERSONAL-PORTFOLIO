@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { personalData } from "../data";
 import { scrollToSection } from "../lib/scroll";
-import profileImg from "../assets/69232212f67b9ce05887613ea675774e0919747d.png";
+import profileImg from "../assets/Gwapo.jpeg";
 import TypewriterText from "./TypewriterText";
 import ParticleBackground from "./ParticleBackground";
 
